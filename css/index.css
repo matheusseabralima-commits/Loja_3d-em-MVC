@@ -1,0 +1,130 @@
+/* --- Estilos Globais e Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #121212; /* Fundo escuro principal */
+    color: #FFFFFF;
+}
+
+a {
+    text-decoration: none;
+    color: #FFA500; /* Laranja para links de ação */
+}
+
+/* --- Cabeçalho --- */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #1F1F1F; /* Um cinza um pouco mais claro */
+    border-bottom: 1px solid #333;
+}
+
+.logo img {
+    max-height: 40px; /* Ajuste o tamanho do seu logo */
+}
+
+.cabecalho__icones a {
+    color: #FFFFFF;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.cabecalho__icones a:hover {
+    color: #FFA500;
+}
+
+/* --- Container de Produtos --- */
+.produtos__container {
+    display: grid;
+    /* Cria colunas responsivas: no mínimo 280px de largura, preenchendo o espaço */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem; /* Espaçamento entre os cards */
+    padding: 2rem;
+    list-style-type: none;
+}
+
+/* --- Card de Produto Individual --- */
+.produtos__item {
+    background-color: #1F1F1F;
+    border-radius: 12px;
+    overflow: hidden; /* Garante que a imagem não saia das bordas arredondadas */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produtos__item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(255, 165, 0, 0.3);
+}
+
+.produtos__item img {
+    width: 100%;
+    height: 250px; /* Altura fixa para a imagem */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+}
+
+/* --- Descrição do Produto no Card --- */
+.descricao-produto {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz esta área crescer para preencher o espaço */
+}
+
+.descricao-produto h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.produto__preco {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #FFA500;
+    margin-bottom: 1rem;
+}
+
+/* --- Ações do Produto (Comprar, Editar, Excluir) --- */
+.acoes-produto {
+    margin-top: auto; /* Empurra as ações para o final do card */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-comprar {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #FFA500;
+    color: #121212;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-bottom: 0.5rem;
+}
+
+.btn-comprar:hover {
+    background-color: #FFC14D;
+}
+
+.acoes-produto .links-edicao a {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-left: 10px;
+}
+
+.acoes-produto .links-edicao a:hover {
+    color: #FFFFFF;
+}
