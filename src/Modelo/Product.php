@@ -15,7 +15,7 @@ class Product
         $this->imagem_url = $imagem_url;
     }
 
-    // Exemplo de uma função útil dentro do modelo
+    // Função útil para formatar o preço
     public function getPrecoFormatado(): string
     {
         return 'R$ ' . number_format($this->preco, 2, ',', '.');

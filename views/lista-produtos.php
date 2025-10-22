@@ -1,15 +1,16 @@
 <?php require_once 'inicio-html.php'; ?>
 
+<!-- Estrutura de produtos -->
 <ul class="produtos__container">
     <?php foreach ($productList as $produto): ?>
         <li class="produtos__item">
             <!-- Agora usamos a sintaxe de objeto -> -->
-            <img src="<?= htmlspecialchars($produto->imagem_url); ?>" alt="<?= htmlspecialchars($produto->nome); ?>">
+            <img src="../<?= htmlspecialchars($produto->imagem_url); ?>" alt="<?= htmlspecialchars($produto->nome); ?>">
             
             <div class="descricao-produto">
                 <h3><?= htmlspecialchars($produto->nome); ?></h3>
                 
-                <!-- Podemos usar a nossa nova função para formatar o preço! -->
+                <!-- Usamos a função do Modelo para formatar o preço -->
                 <p class="produto__preco"><?= htmlspecialchars($produto->getPrecoFormatado()); ?></p>
                 
                 <a href="#" class="btn-comprar">Adicionar ao Carrinho</a>
